@@ -23,7 +23,7 @@ jobs:
       - name: print-sha
         run: echo "sha ${{ github.sha }} "
       - name: print-OS-info
-        run: echo 'Runner :${{$RUNNER_NAME}}, runner-os:${{$RUNNER_OS}}, runner ${{$RUNNER_ARCH}} '
+        run: echo 'Runner :${{$RUNNER_NAME}}, runner-os:${{$RUNNER_OS}}, runner ${{$RUNNER_ARCH}} ' #revisar que funcione con $
       - name: print-actor
         run: echo '${{github.triggering_actor}}'
       - name: print-detalle
