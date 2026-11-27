@@ -21,9 +21,9 @@ jobs:
       - name: print-branch
         run: echo  "rama ${{ github.head_ref }}"
       - name: print-sha
-        run: echo "sha ${{ github.sha }} "
+        run: echo "sha ${{ github.sha }} - ${{GITHUB_SHA}}"
       - name: print-OS-info
-        run: echo 'Runner :${{$RUNNER_NAME}}, runner-os:${{$RUNNER_OS}}, runner ${{$RUNNER_ARCH}} ' #revisar que funcione con $
+        run: echo 'Runner :${{RUNNER_NAME}}, runner-os:${{RUNNER_OS}}, runner ${{RUNNER_ARCH}} '
       - name: print-actor
         run: echo '${{github.triggering_actor}}'
       - name: print-detalle
@@ -38,8 +38,8 @@ jobs:
         env:
           REF: ${{ github.head_ref }}
           SHA: ${{ github.head_ref }}
-          OS: ${{ $RUNNER_OS }}
-          ARCH: ${{$RUNNER_ARCH}}
+          OS: ${{ RUNNER_OS }}
+          ARCH: ${{RUNNER_ARCH}}
           ACTOR: ${{ github.triggerint_actor }}
           MOTIVO: ${{ input.motivo }}
         run: |
