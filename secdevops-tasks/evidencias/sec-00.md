@@ -1,10 +1,13 @@
 SEC-00
-link-run:
-https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/46059802698/job/140711036056
+link-run Básico:
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/46470938885/job/142032295000
+Link-run Completo:
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/46518242810/job/142199630143
 Captura:
 ![Captura 1](./cap/sec-00/sec-00.png)
 ![Captura 2](./cap/sec-00/sec-00.2.png)
 ![Captura 3](./cap/sec-00/sec-00.3.png)
+![Captura 4](./cap/sec-00/job_summary.png)
 Desiciones:
 1- Inclui dentro de un un solo job varios steps, cada step se dedica a imprimir parametros por separado. Esto con el objetivo de usar un solo runner , de esta manera se logra tener todos los parametros requeridos para imprimirlos.
 2- se usaron env dentro del job-summary para colocar los valores que serian impresos dentro de la tabla md, se colocaron aca porque de esta manera se testeo la funcionalidad de los env internos de un job

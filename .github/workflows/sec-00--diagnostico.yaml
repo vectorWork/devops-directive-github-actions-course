@@ -9,7 +9,7 @@ on:
         required: true
         type: string
       nivel_detalle:
-        description: "Este muestra el json completo en completo, y simplificado en basico"
+        description: "Muestra el nivel de detalle del evento"
         required: true
         type: choice
         options:
