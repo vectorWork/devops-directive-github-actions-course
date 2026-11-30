@@ -1,9 +1,11 @@
 name: 00 diagnostico
+run-name: "Diagnóstico ${{ inputs.motivo }}"
+
 on:
   workflow_dispatch:
     inputs:
       motivo:
-        description: "Este campo es el motivo"
+        description: "Este campo es el motivo de ejecución"
         required: true
         type: string
       nivel_detalle:
@@ -18,22 +20,15 @@ jobs:
   print-data:
     runs-on: ubuntu-24.04
     steps:
-      - name: print-branch
-        run: echo  "rama ${{ github.ref }}"
-      - name: print-sha
-        run: echo "sha ${{ github.sha }} "
-      - name: print-OS-info
-        run: echo "Runner ${{ runner.name }}, runner-os ${{ runner.os }}, runner ${{ runner.arch }} "
-      - name: print-actor
-        run: echo "${{ github.actor }}"
+      - name: print-actor-sha-osinf-branch
+        run: echo "rama $GITHUB_REF,sha $GITHUB_SHA,Runner $RUNNER_NAME, runner-os $RUNNER_OS, runner $RUNNER_ARCH,Actor $GITHUB_TRIGGERING_ACTOR"
       - name: print-detalle
-        env:
-          EVENT: ${{toJson(github.event)}}
+        if: ${{ inputs.nivel_detalle == 'completo' }}
         run: |
           echo "::group::JSON Group"
-          echo "evento $EVENT"
+          echo "Evento:"
+          jq '.' "$GITHUB_EVENT_PATH"
           echo "::endgroup::"
-        if: ${{ inputs.nivel_detalle == 'completo' }}
 
       - name: job-summary
         env:
@@ -43,6 +38,7 @@ jobs:
           ARCH: ${{ runner.arch }}
           ACTOR: ${{ github.actor }}
           MOTIVO: ${{ inputs.motivo }}
+          NIVEL_DETALLE: ${{ inputs.nivel_detalle }}
         run: |
           {
             echo "## JOB SUMMARY"
@@ -53,6 +49,7 @@ jobs:
             echo "| Context | Sha | \`$SHA\` |"
             echo "| Context | OS | \`$OS\` |"
             echo "| Context | Arquitectura | \`$ARCH\` |"
-            echo "| Input | Actor | \`$ACTOR\` |"
+            echo "| Context | Actor | \`$ACTOR\` |"
             echo "| Input | Motivo | \`$MOTIVO\` |"
+            echo "| Input | Nivel Detalle | \`$NIVEL_DETALLE\` |"
           } >> "$GITHUB_STEP_SUMMARY"
