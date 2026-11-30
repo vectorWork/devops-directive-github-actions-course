@@ -1,3 +1,9 @@
 .DS_store
-/apps
+/apps/**/node_modules/
+/apps/**/tmp/
+/apps/**/*~
+/apps/**/*.un
+/apps/**/__pycache__/
+/apps/**/.venv/
+/apps/**/.devbox/
 /secdevops-tasks
