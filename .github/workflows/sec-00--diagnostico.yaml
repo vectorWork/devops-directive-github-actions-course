@@ -36,20 +36,19 @@ jobs:
           SHA: ${{ github.sha }}
           OS: ${{ runner.os }}
           ARCH: ${{ runner.arch }}
-          ACTOR: ${{ github.actor }}
           MOTIVO: ${{ inputs.motivo }}
           NIVEL_DETALLE: ${{ inputs.nivel_detalle }}
         run: |
           {
             echo "## JOB SUMMARY"
             echo ""
-            echo "| Category | Name | Value |"
+            echo "| Categoria | Nombre | Valor |"
             echo "| --- | --- | --- |"
             echo "| Context | Referencia | \`$REF\` |"
             echo "| Context | Sha | \`$SHA\` |"
             echo "| Context | OS | \`$OS\` |"
             echo "| Context | Arquitectura | \`$ARCH\` |"
-            echo "| Context | Actor | \`$ACTOR\` |"
+            echo "| Context | Actor | \`$GITHUB_TRIGGERING_ACTOR\` |"
             echo "| Input | Motivo | \`$MOTIVO\` |"
             echo "| Input | Nivel Detalle | \`$NIVEL_DETALLE\` |"
           } >> "$GITHUB_STEP_SUMMARY"
