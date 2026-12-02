@@ -1,4 +1,5 @@
 package main
+//agrego comentario para el criterio 2 donde modifico este main.go
 
 import (
 	"io/ioutil"
