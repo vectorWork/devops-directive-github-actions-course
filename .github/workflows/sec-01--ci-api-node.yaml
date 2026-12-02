@@ -1,0 +1,71 @@
+name: sec-01 Test-api-node
+
+on:
+  workflow_dispatch:
+
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/api-node/**" #solo aceptamos los cambios en api-node
+      - "!apps/api-node/**/*.md" #sacamos los posibles md
+      - ".github/workflows/sec-01--ci-api-node.yaml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/api-node/**"
+      - "!apps/api-node/**/*.md"
+      - ".github/workflows/sec-01--ci-api-node.yaml" #permitimos que tambien acepte cambios en el workflow actual
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{github.ref}}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  api-node:
+    name: confirmar cambios para rama main
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ./apps/api-node
+    steps:
+      - name: clonar-repo
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: usar node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          cache: npm
+          cache-dependency-path: ./apps/api-node/package-lock.json
+          node-version-file: ./apps/api-node/package.json
+
+      # Es super útil , pero se quita para usarlo cuando corresponda
+      # - name: cache-repo
+      #   id: cache
+      #   uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+      #   with:
+      #     path: apps/*/node_modules
+      #     key: ${{ runner.os }}-${{hashfiles('**/package-lock.json')}}
+
+      - name: Instalar dependencias
+        # if: steps.cache.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: test
+        # working-directory: ./apps/api-node el default hace que esto no sea necesario por step
+        run: npm test
+
+      - name: resumen
+        run: |
+          {
+          echo "Rama: $GITHUB_REF "
+          echo "instalacion de dependencias" 
+          node -v 
+          echo "Revision de test ok"
+          echo "finalizado el flujo completo"
+
+          } >> "$GITHUB_STEP_SUMMARY"

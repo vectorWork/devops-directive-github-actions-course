@@ -6,4 +6,5 @@
 /apps/**/__pycache__/
 /apps/**/.venv/
 /apps/**/.devbox/
-/secdevops-tasks
+/secdevops-tasks/*
+!/secdevops-tasks/evidencias/
