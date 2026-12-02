@@ -1,4 +1,4 @@
-name: Correr test, validar cambios node, solo una corrida
+name: sec-01 Correr test, validar cambios node, solo una corrida
 
 on:
   workflow_dispatch:
