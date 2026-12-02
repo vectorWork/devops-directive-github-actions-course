@@ -22,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github-workflow }}-${{github.ref}}
+  group: ${{ github.workflow }}-${{github.ref}}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -43,7 +43,7 @@ jobs:
         with:
           cache: npm
           cache-dependency-path: ./apps/*/package-lock.json
-          node-version-file: ./apps/*/package.json
+          node-version-file: ./apps/api-node/package.json
 
       # Es super útil , pero se quita para usarlo cuando corresponda
       # - name: cache-repo
@@ -66,7 +66,7 @@ jobs:
           {
           echo "Rama: $GITHUB_REF "
           echo "instalacion de dependencias" 
-          node-v 
+          node -v 
           echo "Revision de test ok"
           echo "finalizado el flujo completo"
 
