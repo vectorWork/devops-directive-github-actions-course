@@ -6,3 +6,7 @@ tasks:
     cmds:
       - act workflow_dispatch -j print-data --input motivo=test_local --input nivel_detalle=completo
     silent: true
+  act:sec-01:
+    desc: Execute workflow sec-01
+    cmds:
+      - act workflow_dispatch -j validar-cambios-node
