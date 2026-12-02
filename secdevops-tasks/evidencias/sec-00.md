@@ -14,6 +14,6 @@ Desiciones:
 
 Respuestas a las preguntas:
 
-1. El input mantiene los valores boolenos como boleanos, mientras que el github.event.input no
-2. Porque se evita que se injecte codigo malicioso , que puede ser incertado por el input
-3. Este se puede agregar información en formato md para que sea leído por el equipo muy útil para resumir que se hace en el workflow
+1. El input mantiene los valores boolenos como boleanos, mientras que el github.event.input no ("github.event.inputs es parte del payload del evento, y solo el evento workflow_dispatch lo trae, con todo convertido a string. inputs es un contexto propio que funciona igual en workflow_dispatch y en workflow_call y respeta los tipos. Por eso uso siempre inputs.")
+2. Porque se evita que se injecte codigo malicioso , que puede ser incertado por el input (dices qué evita env:, pero no por qué ocurre la inyección. La frase que buscan es: "${{ }} se reemplaza como texto antes de que el shell ejecute el script, así que el valor del input termina siendo parte del código. Con env:, el valor llega como una variable y el shell lo trata como dato." Lo vas a practicar a fondo en SEC-08)
+3. Este se puede agregar información en formato md para que sea leído por el equipo muy útil para resumir que se hace en el workflow(agrega el para qué concreto en un equipo: resultados de tests, hallazgos de escaneo o la URL del deploy, sin tener que leer los logs.)
