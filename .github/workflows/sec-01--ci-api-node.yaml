@@ -1,0 +1,67 @@
+name: Correr test, validar cambios node, solo una corrida
+
+on:
+  workflow_dispatch:
+
+  pull_request:
+    branches: [main]
+    paths:
+      - "!apps/**"
+      - "apps/api-node/**" #solo aceptamos los cambios en api-node
+      - "!apps/api-node/**/*.md" #sacamos los posibles md
+
+  push:
+    branches:
+      - main
+    paths:
+      - "!apps/**"
+      - "apps/api-nodes/**"
+      - "!apps/api-nodes/**/*.md"
+
+concurrency:
+  group: ${{github.ref}}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+#cache-mode: write
+
+jobs:
+  validar-cambios-node:
+    name: confirmar cambios para rama main
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ./apps/api-node
+    steps:
+      - name: clonar-repo
+        uses: actions/checkout@ff7abcd0c3c05ccf6adc123a8cd1fd4fb30fb493 # v5.0.0
+
+      - name: usar node
+        uses: actions/setup-node@d7a11313b581b306c961b506cfc8971208bb03f6 # v4.4.0
+        with:
+          node-version-file: ./apps/api-node/package.json
+      - name: cache-repo
+        id: cache
+        uses: actions/cache@638ed79f9dc94c1de1baef91bcab5edaa19451f4 # v4.2.4
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-${{hashfiles('**/package-lock.json')}}
+
+      - name: Instalar dependencias
+        if: steps.cache.outputs.cache-hit != 'true'
+        # with:
+        #   node-version: ${{}}
+        run: npm ci
+      - name: test
+        # working-directory: ./apps/api-node el default hace que esto no sea necesario por step
+        run: npm test
+
+      - name: resumen
+        run: |
+          {
+          echo "Rama: $GITHUB_REF "
+          echo "instalacion de dependencias ok"
+          echo "Revision de test ok"
+          echo "finalizado el flujo completo"
+
+          } >> $GITHUB_STEP_SUMMARY
