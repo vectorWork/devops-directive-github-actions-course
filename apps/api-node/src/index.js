@@ -35,12 +35,5 @@ process.on("SIGTERM", () => {
 //este es el cambio par que puede ejecutarse el workflow
 //este es el cambio par que puede ejecutarse el workflow
 //este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
-//este es el cambio par que puede ejecutarse el workflow
 // git status && git add . && git commit -am "este se debe de cancelar cuando ejecute el segundo" && git push
 // git add . && git commit -am "SOy el segundo commit cancela al primero y quedo yo" && git push
