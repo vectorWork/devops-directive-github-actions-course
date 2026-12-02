@@ -8,12 +8,21 @@ https://github.com/vectorWork/devops-directive-github-actions-course/actions/run
 
 #### Segunda corrida:
 
+<!-- merge realizado a main , con cambio en el md del apps/api-node/README.md -->
+
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/46941193530/job/143675864075
+
+#### Segunda corrida:
+
+<!-- merge realizado a main -->
+
 ## Captura:
 
 ![Captura1](/secdevops-tasks/evidencias/cap/sec-01/resumen.png)
 ![Captura2](/secdevops-tasks/evidencias/cap/sec-01/parte-1-run.png)
 ![Captura3](/secdevops-tasks/evidencias/cap/sec-01/parte-2-run.png)
 ![Captura4](/secdevops-tasks/evidencias/cap/sec-01/parte-final-run.png)
+![Captura5](/secdevops-tasks/evidencias/cap/sec-01/run-2.png)
 
 ## Decisiones:
 
