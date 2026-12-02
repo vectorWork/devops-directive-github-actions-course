@@ -1,10 +1,19 @@
-# SEC-01
+# sec-01
 
 ## Link-run:
 
+#### Primera corrida:
+
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/46879789172
+
+#### Segunda corrida:
+
 ## Captura:
 
-![Captura1](/secdevops-tasks/evidencias/cap/sec-01/)
+![Captura1](/secdevops-tasks/evidencias/cap/sec-01/resumen.png)
+![Captura2](/secdevops-tasks/evidencias/cap/sec-01/parte-1-run.png)
+![Captura3](/secdevops-tasks/evidencias/cap/sec-01/parte-2-run.png)
+![Captura4](/secdevops-tasks/evidencias/cap/sec-01/parte-final-run.png)
 
 ## Decisiones:
 
@@ -14,8 +23,9 @@ en los run se usa npm ci porque este es más rápido que npm i
 
 ## Respuestas a las preguntas:
 
-1. Este toma las rutas que deseas en path, para cuando se usa path-ignore este descarta las rutas , aunque sean asignadas en path
+1. Cuando se usan ambos el workflow se vuelve invalido, por esa razón si se quiere incluir y excluir se usa paths con patrones ! , el orden es el que indica que patron coincide
 
 2. npm ci es optimo para ejecutarse en integridad continua porque ejecuta la instalación de dependencias desde el package.lock.json, al usar este, no tiene que confirmar árbol de dependencias, instala exactamente lo que se requiere, lo que agiliza todo el proceso de instalación de dependencias
 
-3. Esto se debe a que los cambios que son subidos a main deben de tener su propio commit, y no deben de sobreescribir de ninguna manera a cambios que estan en proceso de ser subidos, se mantiene compeltamente controlado los cambios, y se puede vizualizar claramente todo el proceso
+3. Esto se debe a que los cambios que son subidos a main deben de tener su propio commit, y no deben de sobreescribir de ninguna manera a cambios que estan en proceso de ser subidos, se mantiene compeltamente controlado los cambios, y se puede vizualizar claramente todo el proceso.
+   En el pr el último commit es el que importa, cancelarlo ahorra minutos. En main cada commit debe llevar su propio reultado, publicar artefactos, desplegar, cancelarlo deja commits sin validar o despliegues a medias
