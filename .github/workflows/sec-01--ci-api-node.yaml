@@ -6,10 +6,9 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "!apps/**"
       - "apps/api-node/**" #solo aceptamos los cambios en api-node
       - "!apps/api-node/**/*.md" #sacamos los posibles md
-
+      - ".github/workflows/sec-01--ci-api-node.yaml"
   push:
     branches:
       - main
@@ -26,7 +25,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  validar-cambios-node:
+  api-node:
     name: confirmar cambios para rama main
     timeout-minutes: 10
     runs-on: ubuntu-24.04
@@ -42,7 +41,7 @@ jobs:
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           cache: npm
-          cache-dependency-path: ./apps/*/package-lock.json
+          cache-dependency-path: ./apps/api-node/package-lock.json
           node-version-file: ./apps/api-node/package.json
 
       # Es super útil , pero se quita para usarlo cuando corresponda
@@ -54,8 +53,7 @@ jobs:
       #     key: ${{ runner.os }}-${{hashfiles('**/package-lock.json')}}
 
       - name: Instalar dependencias
-        if: steps.cache.outputs.cache-hit != 'true'
-
+        # if: steps.cache.outputs.cache-hit != 'true'
         run: npm ci
       - name: test
         # working-directory: ./apps/api-node el default hace que esto no sea necesario por step
