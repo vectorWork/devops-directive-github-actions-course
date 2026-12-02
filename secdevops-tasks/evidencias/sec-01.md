@@ -12,6 +12,12 @@ https://github.com/vectorWork/devops-directive-github-actions-course/actions/run
 
 https://github.com/vectorWork/devops-directive-github-actions-course/pull/11
 
+#### tercera corrida:
+
+<!-- merge realizado a main cambios realizados en apps/api-golang/main.go -->
+
+https://github.com/vectorWork/devops-directive-github-actions-course/pull/12
+
 ## Captura:
 
 ![Captura1](/secdevops-tasks/evidencias/cap/sec-01/resumen.png)
@@ -20,6 +26,7 @@ https://github.com/vectorWork/devops-directive-github-actions-course/pull/11
 ![Captura4](/secdevops-tasks/evidencias/cap/sec-01/parte-final-run.png)
 ![Captura5](/secdevops-tasks/evidencias/cap/sec-01/run-2.png)
 ![Captura6](/secdevops-tasks/evidencias/cap/sec-01/pr-11-readme.png)
+![Captura7](/secdevops-tasks/evidencias/cap/sec-01/pr-12-main.go.png)
 
 ## Decisiones:
 
