@@ -31,3 +31,26 @@ process.on("SIGTERM", () => {
     console.debug("HTTP server closed");
   });
 });
+// git status && git add . && git commit -am "este se debe de cancelar cuando ejecute el segundo" && git push
+// git add . && git commit -am "SOy el segundo commit cancela al primero y quedo yo" && git push
+// ssadadasdasdasdasdadad
+// ssadadasda// ssadadasda// ssadadasda// ssadadasda// ssadadasda// ssadadasda// ssadadasda// ssadadasda// ssadadasda
+// ssadadasda
+// ssadadasda
+// ssadadasda
+// ssadadasda
+
+// ssadadasda
+// ssadadasda
+// ssadadasda
+
+// ssadadasda
+
+// ssadadasda
+// ssadadasda
+"// test 1"  
+"// test 2"  
+// test 1  
+// test 2  
+// run 1  
+// run 2  
