@@ -18,6 +18,32 @@ https://github.com/vectorWork/devops-directive-github-actions-course/pull/11
 
 https://github.com/vectorWork/devops-directive-github-actions-course/pull/12
 
+#### cuarta corrida:
+
+<!-- merge realizado a main cambios realizados para test/sec01-node -->
+
+run:
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/46964049901
+pr:https://github.com/vectorWork/devops-directive-github-actions-course/pull/13
+
+#### quinta corrida:
+
+<!-- dos pushes seguidos en main para apps/api-node/no-opfile -->
+
+run 1 del paso 5
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/47011425452
+run 2 del paso 5
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/47011431655
+
+#### quinta corrida:
+
+<!-- Error del test example.test.js -->
+
+run paso 6
+https://github.com/vectorWork/devops-directive-github-actions-course/actions/runs/47013251235
+pull del error paso 6
+https://github.com/vectorWork/devops-directive-github-actions-course/pull/14
+
 ## Captura:
 
 ![Captura1](/secdevops-tasks/evidencias/cap/sec-01/resumen.png)
@@ -27,6 +53,8 @@ https://github.com/vectorWork/devops-directive-github-actions-course/pull/12
 ![Captura5](/secdevops-tasks/evidencias/cap/sec-01/run-2.png)
 ![Captura6](/secdevops-tasks/evidencias/cap/sec-01/pr-11-readme.png)
 ![Captura7](/secdevops-tasks/evidencias/cap/sec-01/pr-12-main.go.png)
+![Captura8](/secdevops-tasks/evidencias/cap/sec-01/lista-de-runs.png)
+![Captura9](/secdevops-tasks/evidencias/cap/sec-01/error_de_test.png)
 
 ## Decisiones:
 
