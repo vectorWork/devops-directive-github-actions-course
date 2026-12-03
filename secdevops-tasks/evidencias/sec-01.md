@@ -46,15 +46,15 @@ https://github.com/vectorWork/devops-directive-github-actions-course/pull/14
 
 ## Captura:
 
-![Captura1](/secdevops-tasks/evidencias/cap/sec-01/resumen.png)
-![Captura2](/secdevops-tasks/evidencias/cap/sec-01/parte-1-run.png)
-![Captura3](/secdevops-tasks/evidencias/cap/sec-01/parte-2-run.png)
-![Captura4](/secdevops-tasks/evidencias/cap/sec-01/parte-final-run.png)
-![Captura5](/secdevops-tasks/evidencias/cap/sec-01/run-2.png)
-![Captura6](/secdevops-tasks/evidencias/cap/sec-01/pr-11-readme.png)
-![Captura7](/secdevops-tasks/evidencias/cap/sec-01/pr-12-main.go.png)
-![Captura8](/secdevops-tasks/evidencias/cap/sec-01/lista-de-runs.png)
-![Captura9](/secdevops-tasks/evidencias/cap/sec-01/error_de_test.png)
+![Captura1](./secdevops-tasks/evidencias/cap/sec-01/resumen.png)
+![Captura2](./secdevops-tasks/evidencias/cap/sec-01/parte-1-run.png)
+![Captura3](./secdevops-tasks/evidencias/cap/sec-01/parte-2-run.png)
+![Captura4](./secdevops-tasks/evidencias/cap/sec-01/parte-final-run.png)
+![Captura5](./secdevops-tasks/evidencias/cap/sec-01/run-2.png)
+![Captura6](./secdevops-tasks/evidencias/cap/sec-01/pr-11-readme.png)
+![Captura7](./secdevops-tasks/evidencias/cap/sec-01/pr-12-main.go.png)
+![Captura8](./secdevops-tasks/evidencias/cap/sec-01/lista-de-runs.png)
+![Captura9](./secdevops-tasks/evidencias/cap/sec-01/error_de_test.png)
 
 ## Decisiones:
 
