@@ -19,8 +19,8 @@ action | versión | SHA | cómo verificaste que el SHA corresponde a esa versió
 
 ## Respuestas a las preguntas:
 
-1.
+1. Porque las versiones siguientes han realizado correcciones ,de bugs, así como también mejoras. La version 4.2.2 también tiene icompatibilidades por deprecación,es decir que esta obsoleta, al existir mejores versiones , es mejor actualizar
 
-2.
+2. Todo permiso no declarado serán none
 
-3.
+3. Cuando este esta configurado a nivel de repositorio para los fork que soliciten pull_request, es un mínimo de permisos asignados
