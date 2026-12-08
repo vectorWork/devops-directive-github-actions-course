@@ -1,28 +1,31 @@
 name: my first workflow
 on:
   workflow_dispatch:
-
+permissions: {}
 jobs:
   job-upload-artifact:
     name: upload artifact
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - name: traer files
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 #v4
         with:
           ref: c972f83d343a6cb4b2bd809b7ed268c78d1a4946
       - name: create artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 #v4
         with:
           name: file-txt
           path: archivo1.txt
   job-download-artifact:
     name: download artifact
     runs-on: ubuntu-24.04
+    permissions: {}
     needs: job-upload-artifact
     steps:
       - name: download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 #v4
         with:
           name: file-txt
       - name: leer archivo

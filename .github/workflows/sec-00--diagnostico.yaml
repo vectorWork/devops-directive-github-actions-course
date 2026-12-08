@@ -16,6 +16,7 @@ on:
           - basico
           - completo
         default: "basico"
+permissions: {}
 jobs:
   print-data:
     runs-on: ubuntu-24.04

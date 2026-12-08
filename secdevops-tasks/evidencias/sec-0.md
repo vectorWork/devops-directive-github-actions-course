@@ -6,7 +6,7 @@
 
 ## Captura:
 
-![Captura1](/secdevops-tasks/evidencias/cap/)
+![Captura1](./secdevops-tasks/evidencias/cap/)
 
 ## Decisiones:
 
