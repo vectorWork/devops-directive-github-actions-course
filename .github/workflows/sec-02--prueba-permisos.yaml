@@ -1,0 +1,45 @@
+name: Pruebas permissions
+
+on:
+  workflow_dispatch:
+
+  issues:
+    type:
+      - opened
+      - edited
+
+permissions: {}
+env:
+  REPO: ${{ github_repository }}
+jobs:
+  permiso-issue-none:
+    name: Permiso-none
+    runs-on: ubuntu-24.04
+    permissions: {}
+    continue-on-error: true
+
+    steps:
+      - name: intento-escribir
+        run: gh issue --repo $REPO \ create --title "Issue que falla" --body "Falta de permiso, esto hace que falle el issue"
+
+      - name: SUMMARY
+        run: |
+          {
+          echo "Resumen:"
+          echo " | Acción | Resultado |"
+          echo "| Escribir en issue, sin permisos en issue | Error esperado, pero continua por continue-on-error |"
+          } >> $GITHUB_STEP_SUMMARY
+
+  permiso-issue-write:
+    name: Permiso-write
+    runs-on: ubuntu-24.04
+    permissions: { issues: write }
+    steps:
+      - name: Creamos un issue
+        run: gh issue --repo $REPO \ create --title "Título correctamente asignado" --body "Para este issue se coloco permission issues:write"
+      - name: SUMMARY
+        run: |
+          {
+          echo "| Acción | Resultado |"
+          echo "| Escribir en un issue titulo y body | Escrito correctamente porque si tenemos permiso issue write |"
+          } >> $GITHUB_STEP_SUMMARY

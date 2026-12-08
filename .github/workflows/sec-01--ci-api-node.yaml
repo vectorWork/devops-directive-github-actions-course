@@ -17,8 +17,9 @@ on:
       - "!apps/api-node/**/*.md"
       - ".github/workflows/sec-01--ci-api-node.yaml" #permitimos que tambien acepte cambios en el workflow actual
 
-permissions:
-  contents: read
+permissions: {}
+# Comentado por Sec-02, donde se agrega permisos a los jobs
+#   contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{github.ref}}
@@ -29,6 +30,8 @@ jobs:
     name: confirmar cambios para rama main
     timeout-minutes: 10
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: ./apps/api-node
